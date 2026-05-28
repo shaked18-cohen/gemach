@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>גמ"ח קופסאות בריחה - מערכת ניהול</title>
+    <!-- Google Fonts: Rubik for modern Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-main">
+                <div class="header-title">
+                    <h1>מערכת ניהול גמ"ח קופסאות בריחה</h1>
+                    <p>ניהול מלאי, מנעולים והשאלות לשבתות ואירועים</p>
+                </div>
+                <!-- Quick theme toggle or status -->
+                <div class="header-actions">
+                    <span class="status-badge live"><i class="fa-solid fa-circle-dot"></i> מערכת פעילה</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- RIGHT COLUMN: Gemach Identity & Statistics -->
+            <section class="sidebar-column">
+                <!-- Gemach Logo Card (The requested image styled beautifully) -->
+                <div class="card gemach-logo-card">
+                    <div class="image-container-wrapper">
+                        <div class="gemach-image-container">
+                            <img src="gemach-logo.jpg" alt="גמ''ח קופסאות בריחה" id="gemachLogoImg">
+                        </div>
+                    </div>
+                    <div class="gemach-quick-info">
+                        <h3>גמ"ח קופסאות בריחה לאירועים</h3>
+                        <p class="dedication">לעילוי נשמת שלמה הרמן ז"ל</p>
+                        <div class="contact-pills">
+                            <a href="tel:050-9294494" class="contact-pill"><i class="fa-solid fa-phone"></i> מוריה: 050-9294494</a>
+                            <span class="contact-pill"><i class="fa-solid fa-location-dot"></i> פתח תקווה</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Statistics Indicator Card -->
+                <div class="card stats-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chart-pie"></i> תמונת מצב מלאי</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-total-boxes">0</span>
+                            <span class="stat-label">סך הכל קופסאות</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-available-boxes">0</span>
+                            <span class="stat-label">קופסאות זמינות</span>
+                        </div>
+                        <div class="stat-box warning">
+                            <span class="stat-value" id="stat-loaned-boxes">0</span>
+                            <span class="stat-label">מושאלות כעת</span>
+                        </div>
+                        <div class="stat-box success">
+                            <span class="stat-value" id="stat-total-seats">0</span>
+                            <span class="stat-label">סך הכל מושבים</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-details">
+                        <h3>פירוט קופסאות ומנעולים:</h3>
+                        <ul class="details-list">
+                            <li>
+                                <span>קופסאות גדולות:</span>
+                                <strong id="detail-large-boxes">0 פנויות / 0 מושאלות</strong>
+                            </li>
+                            <li>
+                                <span>קופסאות קטנות:</span>
+                                <strong id="detail-small-boxes">0 פנויות / 0 מושאלות</strong>
+                            </li>
+                            <li>
+                                <span>מנעולים במלאי:</span>
+                                <strong id="detail-locks">0 סה"כ (0 בשימוש)</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEFT COLUMN: Main Functional Tabs (Calendar, Loans, Inventory) -->
+            <section class="main-column">
+                <!-- Navigation Tabs -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="calendar-tab"><i class="fa-regular fa-calendar-days"></i> לוח שבתות</button>
+                    <button class="tab-btn" data-tab="loans-tab"><i class="fa-solid fa-handshake"></i> ניהול השאלות</button>
+                    <button class="tab-btn" data-tab="inventory-tab"><i class="fa-solid fa-boxes-stacked"></i> ניהול מלאי</button>
+                </div>
+
+                <!-- Tab Content: Calendar -->
+                <div id="calendar-tab" class="tab-content active">
+                    <div class="card">
+                        <div class="calendar-header-controls">
+                            <h2><i class="fa-regular fa-calendar"></i> לוח מעקב שבתות</h2>
+                            <div class="calendar-nav">
+                                <button id="prev-month-btn" class="btn btn-icon"><i class="fa-solid fa-chevron-right"></i></button>
+                                <span id="current-month-year">מאי 2026</span>
+                                <button id="next-month-btn" class="btn btn-icon"><i class="fa-solid fa-chevron-left"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-color shabbat-free"></span>שבת פנויה</span>
+                            <span class="legend-item"><span class="legend-color shabbat-booked"></span>שבת תפוסה (השאלה)</span>
+                            <span class="legend-item"><span class="legend-color weekday"></span>יום חול</span>
+                        </div>
+                        
+                        <!-- Calendar Grid -->
+                        <div class="calendar-wrapper">
+                            <div class="calendar-weekdays">
+                                <div>א'</div>
+                                <div>ב'</div>
+                                <div>ג'</div>
+                                <div>ד'</div>
+                                <div>ה'</div>
+                                <div>ו'</div>
+                                <div class="shabbat-col">שבת</div>
+                            </div>
+                            <div class="calendar-days" id="calendar-days-grid">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Loans -->
+                <div id="loans-tab" class="tab-content">
+                    <div class="card">
+                        <div class="card-header-actions">
+                            <h2><i class="fa-solid fa-handshake"></i> רשימת השאלות</h2>
+                            <button class="btn btn-primary" id="open-new-loan-btn"><i class="fa-solid fa-plus"></i> השאלה חדשה</button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>משאיל</th>
+                                        <th>טלפון</th>
+                                        <th>קופסאות שנלקחו</th>
+                                        <th>תאריך אירוע (שבת)</th>
+                                        <th>תאריך החזרה משוער</th>
+                                        <th>סטטוס</th>
+                                        <th>פעולות</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loans-table-body">
+                                    <!-- Generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Inventory -->
+                <div id="inventory-tab" class="tab-content">
+                    <!-- Boxes Management -->
+                    <div class="card mb-4">
+                        <div class="card-header-actions">
+                            <h2><i class="fa-solid fa-box"></i> קופסאות בריחה במלאי</h2>
+                            <button class="btn btn-primary" id="open-new-box-btn"><i class="fa-solid fa-plus"></i> הוספת קופסה</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>שם הקופסה</th>
+                                        <th>גודל</th>
+                                        <th>מספר מושבים</th>
+                                        <th>מנעולים משויכים</th>
+                                        <th>סטטוס הנוכחי</th>
+                                        <th>פעולות</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="boxes-table-body">
+                                    <!-- Generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Locks Management -->
+                    <div class="card">
+                        <div class="card-header-actions">
+                            <h2><i class="fa-solid fa-key"></i> מנעולים במלאי</h2>
+                            <button class="btn btn-primary" id="open-new-lock-btn"><i class="fa-solid fa-plus"></i> הוספת סוג מנעול</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>סוג מנעול</th>
+                                        <th>כמות כוללת</th>
+                                        <th>בשימוש כעת</th>
+                                        <th>זמין במלאי</th>
+                                        <th>פעולות</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="locks-table-body">
+                                    <!-- Generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: Loan Details (When clicking on a booked Saturday or Loan row) -->
+    <div id="loan-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-info-circle"></i> פרטי השאלה לאירוע</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="loan-details-content">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal-action-btn">סגור</button>
+                <button class="btn btn-success" id="mark-returned-btn"><i class="fa-solid fa-circle-check"></i> סמן כהוחזר (שחרר קופסאות)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Create New Loan -->
+    <div id="new-loan-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-handshake"></i> רישום השאלה חדשה</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <form id="new-loan-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="borrower-name">שם המשאיל/ה *</label>
+                        <input type="text" id="borrower-name" required placeholder="לדוגמה: משפחת כהן">
+                    </div>
+                    <div class="form-group">
+                        <label for="borrower-phone">מספר טלפון *</label>
+                        <input type="tel" id="borrower-phone" required placeholder="לדוגמה: 050-1234567">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="loan-shabbat-date">תאריך השבת (אירוע) *</label>
+                            <input type="date" id="loan-shabbat-date" required>
+                            <small class="form-help">אנא בחר/י את יום השבת הרלוונטי</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-date">תאריך החזרה משוער *</label>
+                            <input type="date" id="return-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>בחירת קופסאות להשאלה * (בחר קופסה אחת או יותר)</label>
+                        <div class="checkbox-group" id="loan-box-selection">
+                            <!-- Populated dynamically with available boxes -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loan-notes">הערות נוספות</label>
+                        <textarea id="loan-notes" rows="3" placeholder="למשל: ביקשו גם מנעול מספרים רזרבי..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-action-btn">ביטול</button>
+                    <button type="submit" class="btn btn-primary">בצע השאלה</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add New Box -->
+    <div id="new-box-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-box"></i> הוספת קופסת בריחה חדשה</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <form id="new-box-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="box-name">שם הקופסה *</label>
+                        <input type="text" id="box-name" required placeholder="לדוגמה: משימת ירושלים">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="box-size">גודל הקופסה *</label>
+                            <select id="box-size" required>
+                                <option value="large">גדול</option>
+                                <option value="small">קטן</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="box-seats">מספר מושבים (שחקנים) *</label>
+                            <input type="number" id="box-seats" required min="1" value="6">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>מנעולים נדרשים לקופסה זו:</label>
+                        <div class="checkbox-group" id="box-locks-selection">
+                            <!-- Populated dynamically with available lock types -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-action-btn">ביטול</button>
+                    <button type="submit" class="btn btn-primary">שמור קופסה</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add/Edit Lock Type -->
+    <div id="new-lock-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> הוספת סוג מנעול במלאי</h2>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <form id="new-lock-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="lock-name">שם/סוג מנעול *</label>
+                        <input type="text" id="lock-name" required placeholder="לדוגמה: מנעול מספרים 4 ספרות">
+                    </div>
+                    <div class="form-group">
+                        <label for="lock-qty">כמות כוללת במלאי *</label>
+                        <input type="number" id="lock-qty" required min="1" value="5">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-action-btn">ביטול</button>
+                    <button type="submit" class="btn btn-primary">שמור מנעול</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
